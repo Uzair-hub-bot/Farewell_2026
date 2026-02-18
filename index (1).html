@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Farewell – Class of 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#c9a84c;--deep:#1a1a2e;--mid:#16213e;--accent:#0f3460;--light:#f5f0e8;--white:#ffffff;--soft:#faf8f4}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--soft);color:#2d2d2d;overflow-x:hidden}
+#config-banner{background:#ff4757;color:#fff;text-align:center;padding:12px 20px;font-size:.85rem;font-weight:600;letter-spacing:.5px;display:none}
+#config-banner a{color:#ffe;text-decoration:underline;cursor:pointer}
+#toast{position:fixed;bottom:30px;right:30px;background:var(--deep);color:#fff;border-left:4px solid var(--gold);padding:14px 20px;border-radius:10px;font-size:.88rem;z-index:9999;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none;max-width:320px}
+#toast.show{opacity:1;transform:translateY(0)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:20px;padding:32px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--deep);margin-bottom:20px}
+.modal label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:#999;margin-bottom:4px;margin-top:14px}
+.modal input,.modal textarea{width:100%;border:1px solid #e0d8cc;border-radius:8px;padding:10px 12px;font-size:.9rem;font-family:inherit;color:var(--deep);outline:none;transition:.2s}
+.modal input:focus,.modal textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15)}
+.modal textarea{resize:vertical;min-height:80px}
+.modal-actions{display:flex;gap:10px;margin-top:22px;justify-content:flex-end;flex-wrap:wrap}
+.btn{padding:10px 22px;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;border:none;transition:.2s;letter-spacing:.5px}
+.btn-primary{background:linear-gradient(135deg,var(--gold),#e8c76d);color:var(--deep)}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1px solid #ddd;color:#888}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-danger{background:#ff4757;color:#fff}
+.close-modal{position:absolute;top:16px;right:16px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:#999;line-height:1}
+.loading-wrap{text-align:center;padding:60px 20px;color:#999}
+.spinner{width:40px;height:40px;border:3px solid #f0ebe0;border-top:3px solid var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.admin-fab{position:fixed;bottom:30px;left:30px;z-index:999;background:var(--deep);color:var(--gold);border:2px solid var(--gold);border-radius:50px;padding:12px 20px;font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.3);transition:.2s}
+.admin-fab:hover{background:var(--gold);color:var(--deep)}
+nav{position:sticky;top:0;z-index:999;background:rgba(26,26,46,0.97);backdrop-filter:blur(10px);padding:14px 30px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo .logo-icon{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#e8c76d);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.nav-logo span{color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;transition:.2s}
+.nav-links a:hover{color:var(--gold)}
+.landing{min-height:100vh;background:linear-gradient(160deg,var(--deep) 0%,var(--accent) 60%,#1a3a6e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
+.landing::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M0 0h40v40H0zm40 40h40v40H40z'/%3E%3C/g%3E%3C/svg%3E")}
+.confetti{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.school-logo-wrap{position:relative;z-index:2;margin-bottom:24px}
+.school-logo{width:130px;height:130px;border-radius:50%;border:4px solid var(--gold);background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.05));display:flex;align-items:center;justify-content:center;font-size:4rem;margin:0 auto 16px;box-shadow:0 0 60px rgba(201,168,76,.3),0 8px 40px rgba(0,0,0,.4)}
+.school-name{font-family:'Playfair Display',serif;font-size:clamp(1rem,2.5vw,1.4rem);color:var(--gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:4px;position:relative;z-index:2}
+.school-tagline{color:rgba(255,255,255,.55);font-size:.8rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:40px;position:relative;z-index:2}
+.landing h1{position:relative;z-index:2;font-family:'Playfair Display',serif;font-size:clamp(2.8rem,8vw,6rem);color:#fff;line-height:1.1;margin-bottom:10px}
+.landing h1 em{color:var(--gold);font-style:normal}
+.landing .class-badge{position:relative;z-index:2;display:inline-block;border:2px solid var(--gold);color:var(--gold);padding:10px 32px;border-radius:50px;font-size:.85rem;letter-spacing:4px;text-transform:uppercase;margin:20px 0 36px}
+.landing-desc{position:relative;z-index:2;color:rgba(255,255,255,.8);font-size:1.05rem;max-width:600px;line-height:1.8;margin-bottom:40px}
+.school-pics{position:relative;z-index:2;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;max-width:1100px}
+.school-pic{width:140px;height:100px;border-radius:12px;border:3px solid rgba(201,168,76,.4);background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.05));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:rgba(255,255,255,.5);font-size:.75rem;cursor:pointer;transition:.3s;overflow:hidden;position:relative}
+.school-pic:hover{border-color:var(--gold);transform:translateY(-4px)}
+.school-pic span{font-size:2rem}
+.school-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:9px}
+.school-pic .pic-overlay{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:0;transition:.3s;border-radius:9px}
+.school-pic:hover .pic-overlay{opacity:1}
+.school-pic .pic-label{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.65);color:#fff;font-size:.7rem;letter-spacing:1px;text-align:center;padding:4px 6px;border-radius:0 0 9px 9px}
+.upload-hint{font-size:.65rem;color:rgba(255,255,255,.85);letter-spacing:.5px}
+.scroll-arrow{position:relative;z-index:2;margin-top:50px;color:rgba(255,255,255,.4);animation:bounce 2s infinite;cursor:pointer}
+.scroll-arrow svg{width:32px;height:32px}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.section-head{text-align:center;margin-bottom:50px}
+.section-lbl{font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.section-ttl{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:var(--deep);line-height:1.2}
+.divider{width:60px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);margin:16px auto 0;border-radius:2px}
+.section-add-btn{display:none;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),#e8c76d);color:var(--deep);border:none;border-radius:50px;padding:10px 24px;font-size:.82rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-top:20px;transition:.2s;box-shadow:0 4px 16px rgba(201,168,76,.3)}
+.section-add-btn:hover{transform:translateY(-2px)}
+.students-section{padding:80px 20px;background:var(--soft)}
+.students-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;max-width:1100px;margin:0 auto}
+.student-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);transition:.3s;border:1px solid rgba(201,168,76,.15);position:relative}
+.student-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,.15);border-color:var(--gold)}
+.student-card-top{background:linear-gradient(135deg,var(--deep),var(--accent));padding:28px 20px;text-align:center;position:relative}
+.student-avatar{width:100px;height:100px;border-radius:50%;border:4px solid var(--gold);margin:0 auto 14px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05));display:flex;align-items:center;justify-content:center;font-size:2.8rem;overflow:hidden;position:relative;cursor:pointer}
+.student-avatar img{width:100%;height:100%;object-fit:cover}
+.av-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s;font-size:.65rem;color:#fff;text-align:center;padding:6px}
+.student-avatar:hover .av-overlay{opacity:1}
+.student-name{color:#fff;font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:4px}
+.student-roll{color:var(--gold);font-size:.78rem;letter-spacing:2px;text-transform:uppercase}
+.student-body{padding:22px}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0ebe0;font-size:.85rem}
+.info-row:last-child{border-bottom:none}
+.info-label{color:#999;font-weight:500;font-size:.78rem;text-transform:uppercase;letter-spacing:1px}
+.info-val{color:var(--deep);font-weight:600;font-size:.88rem;text-align:right;max-width:60%}
+.marks-bar{margin-top:14px;padding-top:14px;border-top:1px solid #f0ebe0}
+.marks-label{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:#999;margin-bottom:8px}
+.bar-wrap{background:#f0ebe0;border-radius:50px;height:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--gold),#e8c76d)}
+.fav-teacher{margin-top:12px;background:linear-gradient(135deg,var(--deep),var(--accent));border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.fav-teacher span{font-size:1.2rem}
+.fav-teacher div p:first-child{font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px}
+.fav-teacher div p:last-child{font-size:.88rem;color:var(--gold);font-weight:600}
+.card-edit-btn{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;padding:4px 10px;font-size:.7rem;cursor:pointer;transition:.2s;display:none}
+.card-edit-btn:hover{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.teachers-section{padding:80px 20px;background:linear-gradient(160deg,var(--deep),var(--accent))}
+.teachers-section .section-ttl{color:#fff}
+.teachers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:32px;max-width:1100px;margin:0 auto}
+.teacher-card{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.25);border-radius:22px;overflow:hidden;transition:.3s;position:relative}
+.teacher-card:hover{background:rgba(255,255,255,.1);border-color:var(--gold);transform:translateY(-6px)}
+.teacher-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;height:180px}
+.teacher-pic{background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:2rem;overflow:hidden;cursor:pointer;transition:.2s;position:relative}
+.teacher-pic:first-child{grid-row:span 2;font-size:3rem}
+.teacher-pic:hover{background:rgba(201,168,76,.15)}
+.teacher-pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.teacher-pic .tp-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s;font-size:.7rem;color:#fff;flex-direction:column;gap:4px}
+.teacher-pic:hover .tp-overlay{opacity:1}
+.teacher-pic input[type=file]{display:none}
+.teacher-body{padding:24px}
+.teacher-name{font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff;margin-bottom:4px}
+.teacher-subject{color:var(--gold);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.teacher-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.t-info{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px}
+.t-info-lbl{font-size:.65rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.45);margin-bottom:3px}
+.t-info-val{font-size:.85rem;color:#fff;font-weight:500}
+.teacher-quote{background:rgba(201,168,76,.1);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 16px;font-size:.9rem;line-height:1.7;color:rgba(255,255,255,.85);font-style:italic}
+.teacher-degree{display:inline-block;background:var(--gold);color:var(--deep);font-size:.7rem;font-weight:700;letter-spacing:1px;padding:4px 12px;border-radius:50px;margin-bottom:14px;text-transform:uppercase}
+.teacher-edit-btn{position:absolute;top:10px;right:10px;background:rgba(201,168,76,.2);border:1px solid var(--gold);color:var(--gold);border-radius:6px;padding:4px 10px;font-size:.7rem;cursor:pointer;transition:.2s;display:none}
+.teacher-edit-btn:hover{background:var(--gold);color:var(--deep)}
+.videos-section{padding:80px 20px;background:var(--soft)}
+.videos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;max-width:1100px;margin:0 auto}
+.video-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);border:1px solid rgba(201,168,76,.15);transition:.3s;position:relative}
+.video-card:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(0,0,0,.14);border-color:var(--gold)}
+.video-thumb{height:170px;background:linear-gradient(135deg,var(--mid),var(--accent));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.video-thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.play-btn{width:60px;height:60px;border-radius:50%;background:rgba(201,168,76,.9);display:flex;align-items:center;justify-content:center;font-size:1.5rem;transition:.2s}
+.video-card:hover .play-btn{transform:scale(1.12);background:var(--gold)}
+.video-label{padding:16px 18px}
+.video-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--deep);margin-bottom:4px}
+.video-sub{font-size:.8rem;color:#999}
+.add-media{border:2px dashed #d0c8b8;background:transparent;color:#bbb;cursor:pointer}
+.add-media:hover{border-color:var(--gold);color:var(--gold)}
+.video-del-btn{position:absolute;top:8px;right:8px;background:rgba(255,71,87,.9);color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:.7rem;cursor:pointer;display:none;z-index:5}
+footer{background:var(--deep);color:rgba(255,255,255,.45);text-align:center;padding:50px 20px 30px;font-size:.85rem;line-height:1.8}
+footer .footer-logo{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold);margin-bottom:10px}
+footer span{color:var(--gold)}
+.footer-links{display:flex;gap:24px;justify-content:center;margin:18px 0;list-style:none;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;transition:.2s}
+.footer-links a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<div id="config-banner">⚠️ Supabase not configured! Find <strong>SUPABASE_URL</strong> &amp; <strong>SUPABASE_ANON_KEY</strong> in the script and fill them in. <a onclick="this.parentElement.style.display='none'">✕</a></div>
+<div id="toast"></div>
+<button class="admin-fab" onclick="toggleAdmin()">⚙️ Admin Mode</button>
+
+<nav>
+  <a class="nav-logo" href="#top">
+    <div class="logo-icon">🏫</div>
+    <span>[Your School]</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#students">Students</a></li>
+    <li><a href="#teachers">Teachers</a></li>
+    <li><a href="#videos">Memories</a></li>
+  </ul>
+</nav>
+
+<div class="landing" id="top">
+  <canvas class="confetti" id="confettiCanvas"></canvas>
+  <div class="school-logo-wrap">
+    <div class="school-logo">🏫</div>
+    <p class="school-name">[Your School Name]</p>
+    <p class="school-tagline">Est. [Year] · [City, Country]</p>
+  </div>
+  <h1>Farewell,<br/><em>Class of 2025</em> 🎓</h1>
+  <div class="class-badge">Batch 2020 – 2025</div>
+  <p class="landing-desc">From the very first bell to the very last — every moment, every lesson, every friendship has shaped who you are today.</p>
+  <div class="school-pics" id="school-pics-container"></div>
+  <div class="scroll-arrow" onclick="document.getElementById('students').scrollIntoView({behavior:'smooth'})">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+</div>
+
+<section class="students-section" id="students">
+  <div class="section-head">
+    <p class="section-lbl">Class of 2025</p>
+    <h2 class="section-ttl">Our Graduating Students</h2>
+    <div class="divider"></div>
+    <button class="section-add-btn" id="add-student-btn" onclick="openStudentModal()">➕ Add Student</button>
+  </div>
+  <div class="students-grid" id="students-grid">
+    <div class="loading-wrap"><div class="spinner"></div><p>Loading students…</p></div>
+  </div>
+</section>
+
+<section class="teachers-section" id="teachers">
+  <div class="section-head">
+    <p class="section-lbl" style="color:rgba(201,168,76,.8)">The Guiding Stars</p>
+    <h2 class="section-ttl" style="color:#fff">Our Beloved Teachers</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--gold),transparent)"></div>
+    <button class="section-add-btn" id="add-teacher-btn" onclick="openTeacherModal()">➕ Add Teacher</button>
+  </div>
+  <div class="teachers-grid" id="teachers-grid">
+    <div class="loading-wrap" style="color:rgba(255,255,255,.5)"><div class="spinner"></div><p>Loading teachers…</p></div>
+  </div>
+</section>
+
+<section class="videos-section" id="videos">
+  <div class="section-head">
+    <p class="section-lbl">Our Journey</p>
+    <h2 class="section-ttl">Memories &amp; Moments</h2>
+    <div class="divider"></div>
+    <button class="section-add-btn" id="add-video-btn" onclick="openVideoModal()">🎬 Add Video</button>
+  </div>
+  <div class="videos-grid" id="videos-grid">
+    <div class="loading-wrap"><div class="spinner"></div><p>Loading videos…</p></div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-logo">🏫 [School Name]</p>
+  <p>Est. [Year] · [City, Country]</p>
+  <ul class="footer-links">
+    <li><a href="#top">Home</a></li>
+    <li><a href="#students">Students</a></li>
+    <li><a href="#teachers">Teachers</a></li>
+    <li><a href="#videos">Memories</a></li>
+  </ul>
+  <p style="margin-top:10px">Made with ❤️ for <span>Class of 2025</span></p>
+</footer>
+
+<!-- STUDENT MODAL -->
+<div class="modal-overlay" id="student-modal">
+  <div class="modal">
+    <button class="close-modal" onclick="closeModal('student-modal')">✕</button>
+    <h3 id="student-modal-title">Add Student</h3>
+    <input type="hidden" id="student-id">
+    <label>Full Name *</label><input type="text" id="s-name" placeholder="e.g. Ahmed Ali">
+    <label>Roll No *</label><input type="text" id="s-roll" placeholder="e.g. 001">
+    <label>Age</label><input type="text" id="s-age" placeholder="e.g. 18 years">
+    <label>Father's Name</label><input type="text" id="s-father" placeholder="e.g. Mr. Ali Khan">
+    <label>Address</label><input type="text" id="s-address" placeholder="e.g. Karachi, Pakistan">
+    <label>Phone</label><input type="text" id="s-phone" placeholder="e.g. +92 300 0000000">
+    <label>Weight</label><input type="text" id="s-weight" placeholder="e.g. 65 kg">
+    <label>Career Goal</label><input type="text" id="s-goal" placeholder="e.g. Engineer">
+    <label>Marks Obtained (out of 1000)</label><input type="number" id="s-marks" placeholder="e.g. 850" min="0" max="1000">
+    <label>Favourite Teacher</label><input type="text" id="s-teacher" placeholder="e.g. Mr. Ahmed">
+    <label>Photo URL (optional)</label><input type="text" id="s-avatar" placeholder="https://...">
+    <label>OR Upload Photo</label><input type="file" id="s-avatar-file" accept="image/*">
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('student-modal')">Cancel</button>
+      <button class="btn btn-danger" id="s-delete-btn" style="display:none" onclick="deleteStudent()">🗑️ Delete</button>
+      <button class="btn btn-primary" onclick="saveStudent()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- TEACHER MODAL -->
+<div class="modal-overlay" id="teacher-modal">
+  <div class="modal">
+    <button class="close-modal" onclick="closeModal('teacher-modal')">✕</button>
+    <h3 id="teacher-modal-title">Add Teacher</h3>
+    <input type="hidden" id="teacher-id">
+    <label>Full Name *</label><input type="text" id="t-name" placeholder="e.g. Ms. Fatima Khan">
+    <label>Subject</label><input type="text" id="t-subject" placeholder="e.g. Mathematics">
+    <label>Degree</label><input type="text" id="t-degree" placeholder="e.g. M.Sc Mathematics">
+    <label>Father's Name</label><input type="text" id="t-father" placeholder="e.g. Mr. Khan">
+    <label>Address</label><input type="text" id="t-address" placeholder="e.g. Karachi, Pakistan">
+    <label>Experience</label><input type="text" id="t-exp" placeholder="e.g. 12 Years">
+    <label>Farewell Quote</label><textarea id="t-quote" placeholder="Write a heartfelt message…"></textarea>
+    <label>Main Photo URL</label><input type="text" id="t-photo1" placeholder="https://...">
+    <label>OR Upload Main Photo</label><input type="file" id="t-photo1-file" accept="image/*">
+    <label>Photo 2 URL</label><input type="text" id="t-photo2" placeholder="https://...">
+    <label>Photo 3 URL</label><input type="text" id="t-photo3" placeholder="https://...">
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('teacher-modal')">Cancel</button>
+      <button class="btn btn-danger" id="t-delete-btn" style="display:none" onclick="deleteTeacher()">🗑️ Delete</button>
+      <button class="btn btn-primary" onclick="saveTeacher()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="video-modal">
+  <div class="modal">
+    <button class="close-modal" onclick="closeModal('video-modal')">✕</button>
+    <h3 id="video-modal-title">Add Video</h3>
+    <input type="hidden" id="video-id">
+    <label>Title *</label><input type="text" id="v-title" placeholder="e.g. Farewell Ceremony 2025">
+    <label>Subtitle</label><input type="text" id="v-sub" placeholder="e.g. Full event recording">
+    <label>YouTube Embed URL</label>
+    <input type="text" id="v-url" placeholder="https://www.youtube.com/embed/VIDEO_ID">
+    <p style="font-size:.75rem;color:#999;margin-top:6px">💡 On YouTube: Share → Embed → copy the URL in src=""</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('video-modal')">Cancel</button>
+      <button class="btn btn-danger" id="v-delete-btn" style="display:none" onclick="deleteVideo()">🗑️ Delete</button>
+      <button class="btn btn-primary" onclick="saveVideo()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  ⚙️  FILL THESE IN AFTER CREATING YOUR SUPABASE PROJECT
+// ══════════════════════════════════════════════════════
+const SUPABASE_URL = 'https://skfeglbwqctzglrgpcxs.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_WQnVYDxuuVFJWYpnPxdjpw_9d6t9F4c';
+
+// ── GLOBALS ──
+let sb;
+let adminMode = false;
+
+function boot() {
+  if (!SUPABASE_URL || SUPABASE_URL === 'YOUR_SUPABASE_URL') {
+    document.getElementById('config-banner').style.display = 'block';
+    loadDemoData();
+    return;
+  }
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  loadSchoolPhotos();
+  loadStudents();
+  loadTeachers();
+  loadVideos();
+}
+
+// ── TOAST ──
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── ADMIN MODE ──
+function toggleAdmin() {
+  adminMode = !adminMode;
+  const fab = document.querySelector('.admin-fab');
+  fab.textContent = adminMode ? '🔒 Exit Admin' : '⚙️ Admin Mode';
+  fab.style.background = adminMode ? 'var(--gold)' : 'var(--deep)';
+  fab.style.color = adminMode ? 'var(--deep)' : 'var(--gold)';
+  ['add-student-btn','add-teacher-btn','add-video-btn'].forEach(id => {
+    document.getElementById(id).style.display = adminMode ? 'inline-flex' : 'none';
+  });
+  document.querySelectorAll('.card-edit-btn,.teacher-edit-btn,.video-del-btn').forEach(el => {
+    el.style.display = adminMode ? '' : 'none';
+  });
+  toast(adminMode ? '🔓 Admin mode ON' : '🔒 Admin mode OFF');
+}
+
+// ── MODALS ──
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+
+// ══════════════════════════════════════════════════════
+//  SCHOOL PHOTOS
+// ══════════════════════════════════════════════════════
+const SLOTS = [
+  {i:0,icon:'🏛️',label:'School Building'},{i:1,icon:'📚',label:'Library'},
+  {i:2,icon:'🏟️',label:'Sports Ground'},{i:3,icon:'🎭',label:'Auditorium'},
+  {i:4,icon:'🔬',label:'Science Lab'},{i:5,icon:'💻',label:'Computer Lab'},
+  {i:6,icon:'🎨',label:'Art Room'},{i:7,icon:'🎵',label:'Music Room'},
+  {i:8,icon:'🍽️',label:'Cafeteria'},{i:9,icon:'⚽',label:'Football Field'},
+  {i:10,icon:'🏀',label:'Basketball Court'},{i:11,icon:'🎪',label:'Annual Fest'},
+];
+
+async function loadSchoolPhotos() {
+  const c = document.getElementById('school-pics-container');
+  let photos = {};
+  if (sb) {
+    const { data } = await sb.from('school_photos').select('*');
+    if (data) data.forEach(p => photos[p.slot_index] = p.photo_url);
+  }
+  c.innerHTML = SLOTS.map(s => `
+    <div class="school-pic" onclick="triggerSchoolPic(this,${s.i})" data-slot="${s.i}">
+      <input type="file" accept="image/*" style="display:none" onchange="handleSchoolPic(this,${s.i})">
+      ${photos[s.i] ? `<img src="${photos[s.i]}" alt="${s.label}">` : `<span>${s.icon}</span><span style="font-size:.75rem">${s.label}</span>`}
+      <div class="pic-overlay"><span style="font-size:1.3rem">📷</span><span class="upload-hint">Upload Photo</span></div>
+      <div class="pic-label">${s.label}</div>
+    </div>`).join('');
+}
+
+function triggerSchoolPic(card) { card.querySelector('input[type=file]').click(); }
+
+async function handleSchoolPic(input, idx) {
+  const file = input.files[0]; if (!file) return;
+  const card = input.closest('.school-pic');
+  toast('⏳ Uploading…');
+  let url = URL.createObjectURL(file);
+  if (sb) {
+    const path = `slot-${idx}-${Date.now()}.${file.name.split('.').pop()}`;
+    const { error } = await sb.storage.from('school-photos').upload(path, file, { upsert: true });
+    if (error) { toast('❌ ' + error.message); return; }
+    url = sb.storage.from('school-photos').getPublicUrl(path).data.publicUrl;
+    await sb.from('school_photos').upsert({ slot_index: idx, label: SLOTS[idx]?.label, photo_url: url }, { onConflict: 'slot_index' });
+  }
+  const old = card.querySelector('img'); if (old) old.remove();
+  card.querySelectorAll('span').forEach(s => s.style.display = 'none');
+  const img = Object.assign(document.createElement('img'), { src: url, alt: '' });
+  card.insertBefore(img, card.firstChild);
+  toast('✅ Photo saved!');
+}
+
+// ══════════════════════════════════════════════════════
+//  STUDENTS
+// ══════════════════════════════════════════════════════
+async function loadStudents() {
+  const grid = document.getElementById('students-grid');
+  grid.innerHTML = '<div class="loading-wrap"><div class="spinner"></div><p>Loading…</p></div>';
+  const { data, error } = await sb.from('students').select('*').order('roll_no');
+  if (error) { grid.innerHTML = `<p style="color:red;padding:40px;text-align:center">${error.message}</p>`; return; }
+  renderStudents(data || []);
+}
+
+function renderStudents(arr) {
+  const grid = document.getElementById('students-grid');
+  if (!arr.length) { grid.innerHTML = '<div class="loading-wrap"><p>No students yet. Enable Admin Mode and click ➕ Add Student 🎓</p></div>'; return; }
+  grid.innerHTML = arr.map(s => {
+    const pct = s.marks_total ? Math.round(s.marks_obtained / s.marks_total * 100) : 0;
+    return `<div class="student-card" data-id="${s.id}">
+      <div class="student-card-top">
+        <button class="card-edit-btn" onclick="editStudent('${s.id}')">✏️ Edit</button>
+        <div class="student-avatar" onclick="this.querySelector('input').click()" title="Upload photo">
+          <input type="file" accept="image/*" style="display:none" onchange="handleStudentAvatar(this,'${s.id}')">
+          ${s.avatar_url ? `<img src="${s.avatar_url}" alt="${s.name}">` : '<span>🎓</span>'}
+          <div class="av-overlay">📷 Upload</div>
+        </div>
+        <p class="student-name">${s.name}</p>
+        <p class="student-roll">Roll No. ${s.roll_no}</p>
+      </div>
+      <div class="student-body">
+        ${row('Age', s.age)}${row("Father's Name", s.father_name)}${row('Address', s.address)}
+        ${row('Phone', s.phone)}${row('Weight', s.weight)}${row('Career Goal', s.career_goal)}
+        ${s.marks_obtained != null ? `<div class="marks-bar">
+          <p class="marks-label">Previous Class Marks</p>
+          <p style="font-size:.88rem;font-weight:700;color:var(--deep);margin-bottom:6px">${s.marks_obtained}/${s.marks_total||1000} — ${pct}%</p>
+          <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>` : ''}
+        ${s.fav_teacher ? `<div class="fav-teacher"><span>⭐</span><div><p>Favourite Teacher</p><p>${s.fav_teacher}</p></div></div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function row(label, val) {
+  if (!val) return '';
+  return `<div class="info-row"><span class="info-label">${label}</span><span class="info-val">${val}</span></div>`;
+}
+
+async function handleStudentAvatar(input, id) {
+  const file = input.files[0]; if (!file) return;
+  toast('⏳ Uploading…');
+  const path = `student-${id}-${Date.now()}.${file.name.split('.').pop()}`;
+  const { error } = await sb.storage.from('avatars').upload(path, file, { upsert: true });
+  if (error) { toast('❌ ' + error.message); return; }
+  const url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+  await sb.from('students').update({ avatar_url: url }).eq('id', id);
+  const av = input.closest('.student-avatar');
+  const old = av.querySelector('img'); if (old) old.remove();
+  av.querySelector('span') && (av.querySelector('span').style.display = 'none');
+  av.insertBefore(Object.assign(document.createElement('img'), { src: url }), av.firstChild);
+  toast('✅ Photo saved!');
+}
+
+function openStudentModal(s = null) {
+  document.getElementById('student-modal-title').textContent = s ? 'Edit Student' : 'Add Student';
+  document.getElementById('student-id').value = s?.id || '';
+  ['name','roll','age','father','address','phone','weight','goal','marks','teacher','avatar'].forEach(k => {
+    const map = {name:s?.name,roll:s?.roll_no,age:s?.age,father:s?.father_name,address:s?.address,phone:s?.phone,weight:s?.weight,goal:s?.career_goal,marks:s?.marks_obtained,teacher:s?.fav_teacher,avatar:s?.avatar_url};
+    const el = document.getElementById('s-'+k);
+    if (el) el.value = map[k] || '';
+  });
+  document.getElementById('s-avatar-file').value = '';
+  document.getElementById('s-delete-btn').style.display = s ? 'block' : 'none';
+  openModal('student-modal');
+}
+
+async function editStudent(id) {
+  const { data } = await sb.from('students').select('*').eq('id', id).single();
+  if (data) openStudentModal(data);
+}
+
+async function saveStudent() {
+  const id = document.getElementById('student-id').value;
+  const file = document.getElementById('s-avatar-file').files[0];
+  let avatar_url = document.getElementById('s-avatar').value;
+  if (file && sb) {
+    const path = `student-new-${Date.now()}.${file.name.split('.').pop()}`;
+    const { error } = await sb.storage.from('avatars').upload(path, file, { upsert: true });
+    if (!error) avatar_url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+  }
+  const payload = {
+    name: document.getElementById('s-name').value,
+    roll_no: document.getElementById('s-roll').value,
+    age: document.getElementById('s-age').value,
+    father_name: document.getElementById('s-father').value,
+    address: document.getElementById('s-address').value,
+    phone: document.getElementById('s-phone').value,
+    weight: document.getElementById('s-weight').value,
+    career_goal: document.getElementById('s-goal').value,
+    marks_obtained: parseInt(document.getElementById('s-marks').value) || null,
+    fav_teacher: document.getElementById('s-teacher').value,
+    avatar_url
+  };
+  if (!payload.name || !payload.roll_no) { toast('⚠️ Name and Roll No required'); return; }
+  toast('⏳ Saving…');
+  if (id) await sb.from('students').update(payload).eq('id', id);
+  else await sb.from('students').insert(payload);
+  closeModal('student-modal'); toast('✅ Student saved!'); loadStudents();
+}
+
+async function deleteStudent() {
+  if (!confirm('Delete this student permanently?')) return;
+  await sb.from('students').delete().eq('id', document.getElementById('student-id').value);
+  closeModal('student-modal'); toast('🗑️ Deleted'); loadStudents();
+}
+
+// ══════════════════════════════════════════════════════
+//  TEACHERS
+// ══════════════════════════════════════════════════════
+async function loadTeachers() {
+  const grid = document.getElementById('teachers-grid');
+  grid.innerHTML = '<div class="loading-wrap" style="color:rgba(255,255,255,.5)"><div class="spinner"></div><p>Loading…</p></div>';
+  const { data, error } = await sb.from('teachers').select('*').order('created_at');
+  if (error) { grid.innerHTML = `<p style="color:#f88;text-align:center;padding:40px">${error.message}</p>`; return; }
+  renderTeachers(data || []);
+}
+
+function renderTeachers(arr) {
+  const grid = document.getElementById('teachers-grid');
+  if (!arr.length) { grid.innerHTML = '<div class="loading-wrap" style="color:rgba(255,255,255,.5)"><p>No teachers yet. Enable Admin Mode and click ➕ Add Teacher</p></div>'; return; }
+  grid.innerHTML = arr.map(t => `
+    <div class="teacher-card" data-id="${t.id}">
+      <button class="teacher-edit-btn" onclick="editTeacher('${t.id}')">✏️ Edit</button>
+      <div class="teacher-pics">
+        <div class="teacher-pic" style="font-size:3.5rem" onclick="triggerTP(this,'${t.id}',1)">
+          ${t.photo1_url ? `<img src="${t.photo1_url}" alt="">` : '👩‍🏫'}
+          <div class="tp-overlay">📷<span>Upload</span></div>
+          <input type="file" accept="image/*" style="display:none" onchange="handleTP(this,'${t.id}',1)">
+        </div>
+        <div class="teacher-pic" onclick="triggerTP(this,'${t.id}',2)">
+          ${t.photo2_url ? `<img src="${t.photo2_url}" alt="">` : '📚'}
+          <div class="tp-overlay">📷<span>Upload</span></div>
+          <input type="file" accept="image/*" style="display:none" onchange="handleTP(this,'${t.id}',2)">
+        </div>
+        <div class="teacher-pic" onclick="triggerTP(this,'${t.id}',3)">
+          ${t.photo3_url ? `<img src="${t.photo3_url}" alt="">` : '🎓'}
+          <div class="tp-overlay">📷<span>Upload</span></div>
+          <input type="file" accept="image/*" style="display:none" onchange="handleTP(this,'${t.id}',3)">
+        </div>
+        <div class="teacher-pic" onclick="triggerTP(this,'${t.id}',4)">
+          ${t.photo4_url ? `<img src="${t.photo4_url}" alt="">` : '🏫'}
+          <div class="tp-overlay">📷<span>Upload</span></div>
+          <input type="file" accept="image/*" style="display:none" onchange="handleTP(this,'${t.id}',4)">
+        </div>
+      </div>
+      <div class="teacher-body">
+        <p class="teacher-name">${t.name}</p>
+        ${t.degree ? `<div class="teacher-degree">${t.degree}</div>` : ''}
+        ${t.subject ? `<p class="teacher-subject">${t.subject}</p>` : ''}
+        <div class="teacher-info-grid">
+          ${tInfo("Father's Name", t.father_name)}${tInfo('Address', t.address)}
+          ${tInfo('Degree', t.degree)}${tInfo('Experience', t.experience)}
+        </div>
+        ${t.quote ? `<div class="teacher-quote">"${t.quote}"</div>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+function tInfo(lbl, val) {
+  if (!val) return '';
+  return `<div class="t-info"><p class="t-info-lbl">${lbl}</p><p class="t-info-val">${val}</p></div>`;
+}
+
+function triggerTP(cell) { cell.querySelector('input[type=file]').click(); }
+
+async function handleTP(input, teacherId, slot) {
+  const file = input.files[0]; if (!file) return;
+  toast('⏳ Uploading…');
+  const path = `teacher-${teacherId}-${slot}-${Date.now()}.${file.name.split('.').pop()}`;
+  const { error } = await sb.storage.from('teacher-photos').upload(path, file, { upsert: true });
+  if (error) { toast('❌ ' + error.message); return; }
+  const url = sb.storage.from('teacher-photos').getPublicUrl(path).data.publicUrl;
+  await sb.from('teachers').update({ [`photo${slot}_url`]: url }).eq('id', teacherId);
+  const cell = input.closest('.teacher-pic');
+  const old = cell.querySelector('img'); if (old) old.remove();
+  cell.childNodes.forEach(n => { if (n.nodeType === 3) n.textContent = ''; });
+  cell.insertBefore(Object.assign(document.createElement('img'), { src: url }), cell.firstChild);
+  toast('✅ Photo saved!');
+}
+
+function openTeacherModal(t = null) {
+  document.getElementById('teacher-modal-title').textContent = t ? 'Edit Teacher' : 'Add Teacher';
+  document.getElementById('teacher-id').value = t?.id || '';
+  document.getElementById('t-name').value = t?.name || '';
+  document.getElementById('t-subject').value = t?.subject || '';
+  document.getElementById('t-degree').value = t?.degree || '';
+  document.getElementById('t-father').value = t?.father_name || '';
+  document.getElementById('t-address').value = t?.address || '';
+  document.getElementById('t-exp').value = t?.experience || '';
+  document.getElementById('t-quote').value = t?.quote || '';
+  document.getElementById('t-photo1').value = t?.photo1_url || '';
+  document.getElementById('t-photo2').value = t?.photo2_url || '';
+  document.getElementById('t-photo3').value = t?.photo3_url || '';
+  document.getElementById('t-photo1-file').value = '';
+  document.getElementById('t-delete-btn').style.display = t ? 'block' : 'none';
+  openModal('teacher-modal');
+}
+
+async function editTeacher(id) {
+  const { data } = await sb.from('teachers').select('*').eq('id', id).single();
+  if (data) openTeacherModal(data);
+}
+
+async function saveTeacher() {
+  const id = document.getElementById('teacher-id').value;
+  const file = document.getElementById('t-photo1-file').files[0];
+  let photo1_url = document.getElementById('t-photo1').value;
+  if (file && sb) {
+    const path = `teacher-main-${Date.now()}.${file.name.split('.').pop()}`;
+    const { error } = await sb.storage.from('teacher-photos').upload(path, file, { upsert: true });
+    if (!error) photo1_url = sb.storage.from('teacher-photos').getPublicUrl(path).data.publicUrl;
+  }
+  const payload = {
+    name: document.getElementById('t-name').value,
+    subject: document.getElementById('t-subject').value,
+    degree: document.getElementById('t-degree').value,
+    father_name: document.getElementById('t-father').value,
+    address: document.getElementById('t-address').value,
+    experience: document.getElementById('t-exp').value,
+    quote: document.getElementById('t-quote').value,
+    photo1_url,
+    photo2_url: document.getElementById('t-photo2').value,
+    photo3_url: document.getElementById('t-photo3').value,
+  };
+  if (!payload.name) { toast('⚠️ Name is required'); return; }
+  toast('⏳ Saving…');
+  if (id) await sb.from('teachers').update(payload).eq('id', id);
+  else await sb.from('teachers').insert(payload);
+  closeModal('teacher-modal'); toast('✅ Teacher saved!'); loadTeachers();
+}
+
+async function deleteTeacher() {
+  if (!confirm('Delete this teacher permanently?')) return;
+  await sb.from('teachers').delete().eq('id', document.getElementById('teacher-id').value);
+  closeModal('teacher-modal'); toast('🗑️ Deleted'); loadTeachers();
+}
+
+// ══════════════════════════════════════════════════════
+//  VIDEOS
+// ══════════════════════════════════════════════════════
+async function loadVideos() {
+  const grid = document.getElementById('videos-grid');
+  const { data, error } = await sb.from('videos').select('*').order('created_at');
+  if (error) { grid.innerHTML = `<p style="color:red;padding:40px">${error.message}</p>`; return; }
+  renderVideos(data || []);
+}
+
+function renderVideos(arr) {
+  const grid = document.getElementById('videos-grid');
+  grid.innerHTML = arr.map(v => `
+    <div class="video-card" data-id="${v.id}">
+      <button class="video-del-btn" onclick="deleteVideo('${v.id}')">🗑️ Delete</button>
+      <div class="video-thumb">
+        ${v.youtube_url ? `<iframe src="${v.youtube_url}" allowfullscreen></iframe>` : '<div class="play-btn">▶</div>'}
+      </div>
+      <div class="video-label">
+        <p class="video-title">${v.title}</p>
+        ${v.subtitle ? `<p class="video-sub">${v.subtitle}</p>` : ''}
+      </div>
+    </div>`).join('') + `
+    <div class="video-card add-media" onclick="${adminMode ? 'openVideoModal()' : ''}">
+      <div class="video-thumb" style="background:transparent">
+        <div style="text-align:center;color:#ccc"><p style="font-size:2.5rem;margin-bottom:8px">🎬</p><p style="font-size:.8rem;text-transform:uppercase;letter-spacing:1px">Add a Video</p></div>
+      </div>
+      <div class="video-label"><p class="video-title" style="color:#bbb">Upload Memory</p><p class="video-sub">Admin: click to add</p></div>
+    </div>`;
+}
+
+function openVideoModal(v = null) {
+  document.getElementById('video-modal-title').textContent = v ? 'Edit Video' : 'Add Video';
+  document.getElementById('video-id').value = v?.id || '';
+  document.getElementById('v-title').value = v?.title || '';
+  document.getElementById('v-sub').value = v?.subtitle || '';
+  document.getElementById('v-url').value = v?.youtube_url || '';
+  document.getElementById('v-delete-btn').style.display = v ? 'block' : 'none';
+  openModal('video-modal');
+}
+
+async function saveVideo() {
+  const id = document.getElementById('video-id').value;
+  const payload = {
+    title: document.getElementById('v-title').value,
+    subtitle: document.getElementById('v-sub').value,
+    youtube_url: document.getElementById('v-url').value,
+  };
+  if (!payload.title) { toast('⚠️ Title required'); return; }
+  toast('⏳ Saving…');
+  if (id) await sb.from('videos').update(payload).eq('id', id);
+  else await sb.from('videos').insert(payload);
+  closeModal('video-modal'); toast('✅ Video saved!'); loadVideos();
+}
+
+async function deleteVideo(id) {
+  const vid = id || document.getElementById('video-id').value;
+  if (!confirm('Delete this video?')) return;
+  await sb.from('videos').delete().eq('id', vid);
+  closeModal('video-modal'); toast('🗑️ Deleted'); loadVideos();
+}
+
+// ══════════════════════════════════════════════════════
+//  DEMO DATA (shown when Supabase not configured)
+// ══════════════════════════════════════════════════════
+function loadDemoData() {
+  loadSchoolPhotos();
+  renderStudents([
+    {id:'d1',roll_no:'001',name:'Ahmed Ali',age:'18 years',father_name:'Mr. Ali Khan',address:'Karachi, Pakistan',phone:'+92 300 0000000',weight:'65 kg',career_goal:'Engineer',marks_obtained:850,marks_total:1000,fav_teacher:'Ms. Fatima'},
+    {id:'d2',roll_no:'002',name:'Sara Ahmed',age:'17 years',father_name:'Mr. Ahmed',address:'Lahore, Pakistan',phone:'+92 321 0000000',weight:'52 kg',career_goal:'Doctor',marks_obtained:920,marks_total:1000,fav_teacher:'Mr. Hassan'},
+    {id:'d3',roll_no:'003',name:'Usman Khan',age:'18 years',father_name:'Mr. Khan',address:'Islamabad',phone:'+92 333 0000000',weight:'70 kg',career_goal:'Architect',marks_obtained:780,marks_total:1000,fav_teacher:'Ms. Fatima'},
+  ]);
+  renderTeachers([
+    {id:'t1',name:'Ms. Fatima Khan',subject:'Mathematics & Statistics',degree:'M.Sc Mathematics',father_name:'Mr. Khan',address:'Karachi',experience:'12 Years',quote:'Watching this class grow has been the greatest reward of my teaching career. Your curiosity will take you to heights I can only dream of.'},
+    {id:'t2',name:'Mr. Hassan Ali',subject:'Physics & Chemistry',degree:'M.Sc Physics',father_name:'Mr. Ali',address:'Karachi',experience:'18 Years',quote:'Every experiment you ran in my lab taught you patience, precision, and perseverance. Take those lessons forward.'},
+  ]);
+  renderVideos([
+    {id:'v1',title:'Farewell Ceremony 2025',subtitle:'Full event recording',youtube_url:''},
+    {id:'v2',title:'Class Memories Montage',subtitle:'Best moments 2020–2025',youtube_url:''},
+  ]);
+}
+
+// ── CONFETTI ──
+const canvas = document.getElementById('confettiCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+const pieces = [];
+const cols = ['#c9a84c','#fff','#e8c76d','#aad4f5','#f5aaa0'];
+for (let i = 0; i < 80; i++) pieces.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,w:Math.random()*10+4,h:Math.random()*6+3,color:cols[Math.floor(Math.random()*cols.length)],speed:Math.random()*1.5+.5,angle:Math.random()*Math.PI*2,spin:Math.random()*.05-.025,opacity:Math.random()*.6+.2});
+function drawConfetti(){ctx.clearRect(0,0,canvas.width,canvas.height);pieces.forEach(p=>{ctx.save();ctx.globalAlpha=p.opacity;ctx.fillStyle=p.color;ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();p.y+=p.speed;p.angle+=p.spin;if(p.y>canvas.height)p.y=-10;});requestAnimationFrame(drawConfetti);}
+drawConfetti();
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+window.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>
